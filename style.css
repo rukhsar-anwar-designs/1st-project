@@ -1,0 +1,289 @@
+@font-face{
+  font-family:'Jameel Noori';
+  src:url('Jameel Noori Nastaleeq Regular/Jameel Noori Nastaleeq Regular.ttf');
+}
+
+.note, #noteInput, textarea{
+  font-family:'Jameel Noori' !important;
+  font-size:24px !important;
+  line-height:2.4 !important;
+  direction:auto !important;
+  text-align:start !important;
+}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
+body{
+  min-height:100vh;
+  background-image:url('https://static.vecteezy.com/system/resources/previews/056/441/350/non_2x/elegant-geometric-islamic-background-with-lantern-circle-shape-and-sparkling-stars-in-luxury-dark-green-color-ramadan-modish-background-eid-festival-concept-vector.jpg');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:20px;
+}
+#main{
+  width:100%;
+  max-width:550px;
+}
+h1{
+  text-align:center;
+  color:#e6d48e;
+  font-size:32px;
+  margin:20px 0 15px 0;
+  text-shadow:0 2px 10px rgba(0,0,0,0.6);
+}
+/* Add wala box */
+.form, #addBox{
+  max-width:550px;
+  margin:0 auto 25px auto;
+  background:#14532d;
+  padding:20px 20px 20px 20px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  border-top:5px solid #bba85b;
+}
+
+input, textarea{
+  width:92%;
+  padding:12px 14px;
+  margin-bottom:12px;
+  border:1px solid #14532d;
+  border-radius:12px;
+  font-family:inherit;
+  font-size:16px;
+  outline:none;
+  background:#fff9e6;
+  color:#222; 
+}
+input:focus, textarea:focus{ border-color:#16a34a; }
+textarea{ min-height:110px; resize:vertical; }
+
+#addBtn{
+  width:100%;
+  padding:12px;
+  background:#e6d48e;
+  color:black;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+#addBtn:hover{ background:#bba85b; color:white; }
+
+#viewTrashBtn{
+  width:100%;
+  padding:10px;
+  background:#bba85b;
+  color:black;
+  border:none;
+  border-radius:12px;
+  margin-top:10px;
+  cursor:pointer;
+  font-size:15px;
+}
+/* Trash wale notes ke darmiyan space */
+#trashNotes{
+  display:flex ;
+  flex-direction:column;
+  gap:18px ;
+}
+
+#trashNotes .note{
+  margin-bottom:0 ;
+  margin-top:0 ;
+}
+#backBtn{
+  width:100%;
+  padding:10px;
+  background:#2e7d32;
+  color:white;
+  border:none;
+  border-radius:12px;
+  margin-top:10px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+/* Notes */
+#notes, #trashNotes{
+  max-width:550px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.note{
+  background:#a8c0ab;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.06);
+  border-left:5px solid #bd9c19;
+}
+
+.note h3{
+  margin:0 0 8px 0;
+  color:#417247;
+  font-size:20px;
+}
+
+/* Arabic / Urdu ke liye khaas font */
+.note p, .note h3{
+  font-family:'Amiri', 'Poppins', sans-serif;
+  font-size:20px;
+  line-height:1.8;
+  white-space:pre-wrap !important;
+  word-wrap:break-word;
+}
+.note p{ color:black; }
+
+.editBtn{
+  background:#e6d48e; color:#0d0d0d; border:none;
+  padding:7px 14px; border-radius:20px; cursor:pointer;
+  margin-right:8px;
+}
+.delBtn{
+  background:#bba85b !important; color:black !important; border:none;
+  padding:7px 14px; border-radius:20px; cursor:pointer;
+}
+.restoreBtn{
+  background:#bba85b !important; color:black !important; border:none;
+  padding:7px 14px; border-radius:20px; cursor:pointer; margin-right:8px;
+}
+.permDelBtn{
+  background:#e6d48e ; color:black; border:none;
+  padding:7px 14px; border-radius:20px; cursor:pointer;
+}
+
+/* Delete / Trash Popup */
+#deletePopup, #popup{
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+#popup.show{ display:flex; }
+
+.popup-box{
+  background:#fff9e6;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  width:320px;
+  max-width:90%;
+}
+.popup-box h3{ color:#14532d; margin-bottom:10px; }
+.popup-box p{ color:#333; line-height:1.6; font-size:15px; }
+
+.popup-btns{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:15px;
+}
+.popup-btns button{
+  padding:8px 25px;
+  border:none;
+  border-radius:8px;
+  color:black;
+  cursor:pointer;
+  font-size:15px;
+}
+#confirmYesBtn{ background:#bba85b; }
+#cancelNoBtn{ background:#e6d48e; }
+#permPopup{
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+.shareBtn{
+  background:#bba85b !important;
+  color:black !important;
+  border-radius:20px !important;
+}
+/* ============ MOBILE RESPONSIVE ============ */
+@media (max-width: 768px){
+  body{
+    padding: 10px !important;
+  }
+
+  /* Islamic Diaries heading */
+  h1{
+    font-size: 26px !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Container / Card */
+  .container, .card, .box, main{
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Unwan aur Tehreer wali jaga */
+  #titleInput{
+    font-size: 16px !important;
+    padding: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #contentInput, textarea{
+    font-size: 19px !important;
+    line-height: 2.0 !important;
+    padding: 10px !important;
+    width: 100% !important;
+    min-height: 180px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Buttons - ek ke neeche ek aa jayen */
+  #addBtn, #viewTrashBtn, button{
+    font-size: 16px !important;
+    padding: 11px !important;
+    width: 100% !important;
+    margin-bottom: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Note jo save hota hai */
+  .note{
+    font-size: 19px !important;
+    line-height: 2.0 !important;
+    padding: 12px !important;
+    margin-bottom: 12px !important;
+    word-wrap: break-word !important;
+  }
+
+  .note h3, .note-title{
+    font-size: 19px !important;
+  }
+
+  .note button{
+    width: auto !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    margin: 3px !important;
+  }
+}
+
+/* Bohat chota mobile - 400px se kam */
+@media (max-width: 400px){
+  h1{
+    font-size: 23px !important;
+  }
+  .note{
+    font-size: 18px !important;
+  }
+}
