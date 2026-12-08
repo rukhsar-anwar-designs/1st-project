@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Islamic Diaries</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="main">
+  <h1>Islamic Diaries 📝</h1>
+
+  <div class="form">
+    <input type="text" id="titleInput" placeholder="یہاں عنوان لکھیں" dir="auto">
+    <textarea id="contentInput" placeholder="یہاں تحریر لکھیں" dir="auto"></textarea>
+    <button id="addBtn">Add Note</button>
+    <br>
+    <button id="viewTrashBtn">🗑️ View Trash</button>
+    <button id="backBtn" style="display:none;">⬅ Back to Notes</button>
+  </div>
+  <div id="notes">Loading...</div>
+  <div id="trashNotes" style="display:none;"></div>
+</div>
+<!-- Delete Confirmation Popup -->
+<div id="deletePopup" style="display:none">
+  <div class="popup-box">
+    <h3>🕌 Islamic Diaries</h3>
+    <p>Move this note to Trash? <br> You can restore it within 30 days.</p>
+    <div class="popup-btns">
+      <button id="confirmYesBtn" onclick="confirmDeleteYes()">Yes</button>
+      <button id="cancelNoBtn" onclick="closeDeletePopup()">No</button>
+    </div>
+  </div>
+</div>
+<!-- Permanent Delete Confirmation -->
+<div id="permPopup" style="display:none">
+  <div class="popup-box">
+    <h3>🕌 Islamic Diaries</h3>
+    <p>Are you sure? <br> This will permanently delete this note!</p>
+    <div class="popup-btns">
+      <button id="permYesBtn" style="background:#bba85b;">Yes, Delete</button>
+      <button id="permNoBtn" style="background:#e6d48e;">No</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
